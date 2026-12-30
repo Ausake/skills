@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gabarit 4:5 (exemple fictif)</title>
+<style>
+/* Charte : remplacer ces valeurs par celles de la fiche marque. */
+:root {
+  --fond: #F6F1E9;
+  --surface: #1F1B2D;
+  --texte: #1F1B2D;
+  --texte-surface: #FFFFFF;
+  --accent: #B4380F;
+  --sur-accent: #FFFFFF;
+  --police-titre: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --police-texte: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { background: var(--fond); color: var(--texte); font-family: var(--police-texte); }
+.page { width: 1080px; height: 1350px; padding: 72px; display: flex; flex-direction: column; }
+/* Un contenu trop long est coupé ici : il ne pousse jamais le pied hors du cadre. */
+main { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+main > * { flex: none; }
+
+/* À qui on parle, et quel service. */
+.public { display: flex; align-items: center; gap: 24px; font-size: 34px; font-weight: 600; }
+.public b { background: var(--texte); color: var(--fond); padding: 12px 26px; border-radius: 999px; }
+
+h1 { font-family: var(--police-titre); font-size: 112px; font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; margin-top: 48px; }
+h1 em { font-style: normal; color: var(--accent); }
+.appui { font-size: 46px; line-height: 1.25; margin: 28px 0 40px; }
+
+/* Élément visuel dominant : à remplacer selon l'angle. */
+.fiche { background: var(--surface); color: var(--texte-surface); border-radius: 36px; padding: 30px 52px 10px; margin-top: auto; }
+.fiche header { display: flex; justify-content: space-between; align-items: center; font-size: 34px; font-weight: 700; padding-bottom: 14px; }
+.fiche header span { font-size: 29px; font-weight: 600; border: 3px solid currentColor; border-radius: 999px; padding: 6px 22px; }
+.fiche li { list-style: none; display: flex; align-items: center; gap: 30px; font-size: 46px; font-weight: 600; padding: 20px 0; border-top: 2px solid rgba(255, 255, 255, 0.18); }
+.fiche li i { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.fiche li i::after { content: ""; width: 14px; height: 28px; border: solid var(--sur-accent); border-width: 0 7px 7px 0; transform: translateY(-4px) rotate(45deg); }
+
+footer { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 44px; }
+.marque { min-width: 0; font-size: 36px; font-weight: 700; }
+.bouton { flex: none; white-space: nowrap; background: var(--accent); color: var(--sur-accent); font-size: 40px; font-weight: 700; padding: 28px 46px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<!-- Exemple fictif : marque, offre et contenu inventés. -->
+<div class="page">
+<main>
+  <div class="public"><b>Restaurateurs</b> Entretien de climatisation</div>
+  <h1><em>Trop chaud</em><br>en salle pendant<br>le service&nbsp;?</h1>
+  <p class="appui">On entretient votre clim avant l'été.</p>
+  <div class="fiche">
+    <header>Fiche de visite <span>Exemple fictif</span></header>
+    <ul>
+      <li><i></i>Filtres nettoyés</li>
+      <li><i></i>Fuites recherchées</li>
+      <li><i></i>Compte rendu remis</li>
+    </ul>
+  </div>
+</main>
+  <footer>
+    <!-- Mettre ici le fichier du logo. Sans logo : le nom en texte, sans symbole inventé. -->
+    <div class="marque">Atelier Exemple</div>
+    <div class="bouton">Planifier une visite</div>
+  </footer>
+</div>
+</body>
+</html>
