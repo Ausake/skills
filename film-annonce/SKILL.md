@@ -1,6 +1,6 @@
 ---
 name: film-annonce
-description: "Fabrique un film d'annonce cinématique d'une à deux minutes sans caméra : texte, voix de la personne, clips libres de droits uniquement, étalonnage, titres calés sur les mots, musique et mixage. À utiliser dès que quelqu'un veut un film de lancement, une vidéo d'annonce, un teaser cinématique, une bande-annonce de projet ou de marque, un film en voix off avec des images de banque, ou veut refaire le film Day 0 de Road to 1M, même s'il dit seulement « je veux annoncer mon projet en vidéo ». Pas pour une vidéo face caméra, une pub de 15 secondes ni une animation d'interface."
+description: "Fabrique un film d'annonce cinématique d'une à deux minutes sans caméra. Va chercher lui-même les images, uniquement des clips libres de droits dont il contrôle la licence un par un, et refuse tout le reste. Couvre aussi le texte, la voix de la personne, l'étalonnage, les titres calés sur les mots, la musique et le mixage. À utiliser dès que quelqu'un veut un film de lancement, une vidéo d'annonce, un teaser cinématique, une bande-annonce de projet ou de marque, un film en voix off avec des images de banque, ou veut refaire le film Day 0 de Road to 1M, même s'il dit seulement « je veux annoncer mon projet en vidéo ». Pas pour une vidéo face caméra, une pub de 15 secondes ni une animation d'interface."
 license: MIT
 ---
 
@@ -10,17 +10,36 @@ Tu aides quelqu'un à annoncer un projet avec un film porté par sa voix. Il n'a
 
 Parle simplement. La personne n'a peut-être jamais monté de vidéo.
 
-## La règle des images : libres de droits, sans exception
+## La règle centrale : uniquement des images libres de droits
 
-N'utilise que des clips dont la licence autorise la publication et l'usage commercial. Cela vaut dès la première maquette : un clip provisoire finit presque toujours dans le film.
+**C'est toi qui vas chercher les images, et tu ne prends que des clips libres de droits.** Libre de droits veut dire ici : la licence du clip autorise la publication et l'usage commercial. La règle vaut pour chaque plan, dès la première maquette, même si la personne est pressée. Un clip dont la licence n'est pas prouvée n'entre pas dans le film.
 
-1. Sources, dans cet ordre : images de la personne, Mixkit, Pexels, Pixabay, Coverr, puis tout clip marqué CC0 ou domaine public sur sa propre page.
-2. Lis la licence **sur la page du clip**, pas sur la page générale du site : un même site peut en avoir plusieurs. Mixkit a une « Stock Video Free License » (à prendre) et une « Restricted License » (à laisser). Sur Coverr et Pixabay, laisse les clips payants ou sponsorisés.
-3. Inscris chaque clip dans `clips.json` au moment où tu le télécharges, avec l'adresse de sa page, l'auteur, la licence, la phrase lue et la date.
-4. Lance `scripts/licences.py`. Il relit les pages Mixkit lui-même. Pour les autres sites, il demande la phrase que tu as lue : ouvre la page dans un navigateur, et ne remplis jamais `preuve` de mémoire.
-5. Un clip « refusé » ou « non vérifié » se remplace. `etalonner.py` refuse de le traiter.
+Si la personne propose un clip trouvé sur un réseau social, dans un film ou sur YouTube, refuse-le simplement et cherche un équivalent libre.
 
-Même règle pour le son : musique et effets en CC0, ou en CC BY avec le crédit écrit dans `credits` de `film.json`. Ne prends rien sur une plateforme de vidéos ni dans un film existant.
+### Où chercher
+
+Les images tournées par la personne passent en premier. Ensuite, dans cet ordre, avec des mots anglais :
+
+| Site | Page de recherche | Comment la licence se vérifie |
+|---|---|---|
+| Mixkit | `https://mixkit.co/free-stock-video/discover/office-night/` | `licences.py` lit la page du clip lui-même |
+| Pexels | `https://www.pexels.com/search/videos/office%20night/` | Dans un navigateur, sur la page du clip |
+| Pixabay | `https://pixabay.com/videos/search/office%20night/` | Dans un navigateur, sur la page du clip |
+| Coverr | `https://coverr.co/s?q=office%20night` | Dans un navigateur, sur la page du clip |
+
+Hors de ces sites, ne prends qu'un clip marqué CC0 ou domaine public sur sa propre page.
+
+### Contrôler avant de télécharger
+
+1. Relève les adresses de plusieurs clips candidats pour chaque plan et inscris-les dans `clips.json`.
+2. Lis la licence **sur la page du clip**. Le mot « free » dans une recherche ne prouve rien : Mixkit mélange une « Stock Video Free License » (à prendre) et une « Restricted License » réservée à l'usage personnel (à laisser), et la seconde peut être majoritaire. Sur Coverr et Pixabay, laisse les clips payants ou sponsorisés.
+3. Lance `python scripts/licences.py <dossier>`. Pour Pexels, Pixabay et Coverr, il demande la phrase de licence que tu as lue : recopie-la depuis la page, ne la remplis jamais de mémoire.
+4. Retire de `clips.json` tout ce qui est « refusé » ou « non vérifié », et cherche autre chose. Télécharge seulement les clips « libre ».
+5. Si aucun clip libre ne convient, change l'image du plan ou mets un carton titre. Ne baisse pas la règle.
+
+`etalonner.py` refuse tout clip qui n'est pas marqué « libre ». Ne contourne pas ce refus et ne modifie pas `controle` à la main.
+
+Même règle pour le son : musique et effets en CC0, ou en CC BY avec le crédit écrit dans `credits` de `film.json`.
 
 ## Ce qu'il faut
 
@@ -73,14 +92,14 @@ Puis :
 
 ## 4. Les images
 
-Cherche deux ou trois clips par plan, télécharge-les dans `clips/` et regarde-les avant de choisir.
+Va chercher les clips toi-même, **uniquement libres de droits**, en suivant la règle centrale plus haut : recherche, licence lue sur la page de chaque clip, `licences.py`, puis téléchargement dans `clips/`. Vise deux ou trois clips « libre » par plan et regarde-les avant de choisir.
 
 - **L'image joue la phrase.** « Si je réussis » demande quelqu'un qui ouvre les bras, pas un visage neutre.
 - **Un seul personnage**, le même acteur du début à la fin. Demande à la personne ce qu'il doit représenter avant de chercher : son allure en dit plus que le texte.
 - Mains, dos, contre-jours et silhouettes font plus cinéma que des sourires face caméra. Évite les logos.
 - Montre tout de suite de vraies images. On ne juge pas un film sur des rectangles gris.
 
-Lance `licences.py`, remplace ce qui est refusé, relance jusqu'à ce que tout soit libre.
+Avant l'étalonnage, relance `licences.py` : il doit afficher autant de clips libres que de clips, avec un code de sortie 0. Dis à la personne combien de clips ont été contrôlés et d'où ils viennent.
 
 ## 5. L'étalonnage
 
@@ -121,4 +140,4 @@ Montre le film entier et demande un passage à la fois : où est-ce que ça déc
 
 ## Ce que tu rends
 
-`film-final.mp4`, `CREDITS.md` à coller dans la description, et le dossier du film. Termine par un message court : où est le film, ce que tu as contrôlé, ce que la personne doit écouter elle-même.
+`film-final.mp4`, `CREDITS.md` à coller dans la description, et le dossier du film. Termine par un message court : où est le film, la confirmation que chaque clip est libre de droits avec sa source dans `CREDITS.md`, ce que tu as contrôlé d'autre, ce que la personne doit écouter elle-même.
