@@ -55,7 +55,7 @@ python <dossier du skill>/scripts/rendre.py src png --planche planche.png
 
 - Le script ne remplace un PNG qu'après un rendu réussi et refuse d'écraser un fichier utilisé par un HTML.
 - Un fichier appelé par `src`, une feuille de style, `url()` ou `@import` et introuvable est un échec (charger les images par ces voies, pas par `srcset`, `<object>` ou une image SVG, que le script ne vérifie pas). Au moindre échec, pas de planche.
-- La planche reprend les visuels de ce passage. La garder hors de `src`.
+- La planche reprend les visuels de ce passage (le rendu peut prendre plusieurs minutes : le lancer en arrière-plan). La garder hors de `src`.
 - Autre taille : `--taille 1080x1920` (adapter aussi les dimensions dans le HTML). Navigateur introuvable : donner son chemin dans `CHROME_PATH`.
 
 **Voie image générée** (photo, scène, objet physique, matière) : suivre [references/image-generee.md](references/image-generee.md).

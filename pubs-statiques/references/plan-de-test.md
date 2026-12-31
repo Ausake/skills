@@ -29,3 +29,5 @@ Avant de lancer :
 | Test | A | B | Ce qui change | Ce qui reste fixe | Critère | Durée et dépense | Décision |
 |---|---|---|---|---|---|---|---|
 | 1 | angle 1 | angle 2 | l'angle et sa mise en page | offre, destination, bouton, format | coût par prospect qualifié | à fixer | à remplir |
+
+Avant de lancer : la page d'arrivée en ligne contient ce que chaque annonce promet, et le suivi a été essayé avec le lien exact de l'annonce.
