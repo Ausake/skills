@@ -5,7 +5,8 @@ mon-film/
   film.json            le découpage, seule source de vérité
   clips.json           d'où vient chaque clip, et sa licence
   clips/               clips bruts téléchargés
-  voix/                segments/Lxx.wav, timings.json, mots/Lxx.json, silence.wav
+  voix/                segments/Lxx.wav, timings.json, mots/Lxx.json, silence.wav (voix enregistrée seulement)
+  voix-maquette/       l'ancienne voix de synthèse, une fois remplacée
   son/                 musique, coup, mix.wav (écrit par mixer.py)
   film/                projet HyperFrames, écrit par etalonner.py et monter.py
   timeline.json        écrit par temps.py
